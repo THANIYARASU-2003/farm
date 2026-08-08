@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --green-header: #2d5a3d;
+    --green-primary: #3d7a52;
+    --golden: #d4a574;
+    --golden-text: #c9942e;
+    --orange: #ff8c00;
+    --cream: #f5f5f0;
+    --brown: #5d4037;
+  }
+
+  * { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  html { 
+    scroll-behavior: smooth; 
+  }
+
+  section {
+    scroll-margin-top: 80px;
+  }
+
+  body {
+    position: relative;
+    background: linear-gradient(135deg, #faf9f6 0%, #f5f3f0 100%);
+    color: #1a1a1a;
+    font-family: var(--font-body), 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .font-display { 
+    font-family: var(--font-display), 'Playfair Display', serif; 
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #f5f3f0; }
+  ::-webkit-scrollbar-thumb { background: #2d5a3d; border-radius: 4px; }
+}
+
+@layer components {
+  /* Green header banner */
+  .banner-header {
+    background: #2d5a3d;
+    color: white;
+    padding: 0.75rem 0;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* 3D Wooden Box Effect */
+  .wooden-box {
+    position: relative;
+    background: linear-gradient(135deg, #5d4037 0%, #4e342e 50%, #3e2723 100%);
+    border: 2px solid #3e2723;
+    box-shadow: 
+      inset -2px -2px 8px rgba(0,0,0,0.5),
+      inset 2px 2px 8px rgba(255,255,255,0.1),
+      0 20px 60px rgba(0,0,0,0.4),
+      0 40px 80px rgba(0,0,0,0.3);
+  }
+
+  .wooden-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.1) 2px,
+      rgba(0,0,0,0.1) 4px
+    );
+    opacity: 0.3;
+    border-radius: inherit;
+  }
+
+  /* Premium Badge 3D */
+  .badge-3d {
+    position: relative;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+    box-shadow: 
+      0 4px 15px rgba(255,215,0,0.4),
+      inset -1px -1px 2px rgba(0,0,0,0.2),
+      inset 1px 1px 2px rgba(255,255,255,0.3);
+    border: 2px solid #daa520;
+  }
+
+  /* 3D Glass Effect */
+  .glass-3d {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 
+      0 8px 32px rgba(0,0,0,0.1),
+      inset 0 1px 2px rgba(255,255,255,0.5);
+  }
+
+  /* Orange Button 3D - Primary */
+  .btn-add-cart {
+    @apply transition-all duration-200 font-bold;
+    background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+    box-shadow: 
+      0 8px 20px rgba(255,107,0,0.4),
+      0 4px 10px rgba(0,0,0,0.2),
+      inset 0 1px 2px rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,140,0,0.3);
+  }
+
+  .btn-add-cart:hover {
+    @apply -translate-y-1 shadow-lg;
+    box-shadow: 
+      0 12px 28px rgba(255,107,0,0.5),
+      0 6px 14px rgba(0,0,0,0.25),
+      inset 0 1px 2px rgba(255,255,255,0.25);
+  }
+
+  .btn-add-cart:active {
+    @apply translate-y-0;
+    box-shadow: 
+      0 4px 12px rgba(255,107,0,0.3),
+      inset 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  /* Product Card */
+  .product-card {
+    @apply transition-all duration-300;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .product-card:hover {
+    @apply shadow-lg;
+  }
+
+  /* Input styles */
+  input, textarea, select {
+    @apply bg-white/80 border border-gray-300 text-gray-900 outline-none;
+  }
+  input:focus, textarea:focus, select:focus {
+    @apply border-green-600;
+    box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+  }
+  input::placeholder, textarea::placeholder { 
+    @apply text-gray-500;
+  }
+}
+
+@layer utilities {
+  @keyframes float-gentle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .float-gentle {
+    animation: float-gentle 3s ease-in-out infinite;
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+
+  .text-golden {
+    color: #d4a574;
+  }
+
+  .text-golden-dark {
+    color: #c9942e;
+  }
+}
